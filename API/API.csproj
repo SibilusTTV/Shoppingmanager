@@ -20,6 +20,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\Frontend\Frontend.esproj">
+        <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      </ProjectReference>
       <ProjectReference Include="..\Application\Application.csproj" />
       <ProjectReference Include="..\Domain\Domain.csproj" />
       <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
@@ -41,6 +44,11 @@
 
     <ItemGroup>
       <None Remove="Debug\**" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Releases\Linux\" />
+      <Folder Include="Releases\Windows\" />
     </ItemGroup>
 
 </Project>

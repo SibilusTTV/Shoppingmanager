@@ -1,6 +1,6 @@
 ﻿FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
-COPY Build/linux/wwwroot/* ./wwwroot/
-COPY Build/linux/* ./
-EXPOSE 5172
+COPY Releases/Linux/wwwroot/* ./wwwroot/
+COPY Releases/Linux/* ./
+EXPOSE 5041
 ENTRYPOINT ["./Backend"]

@@ -1,0 +1,78 @@
+
+<h2 matDialogTitle>Grocery</h2>
+<mat-dialog-content style="display: flex; flex-direction: column; gap: 10px;">
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input type="text"
+           aria-label="Text"
+           matInput
+           [(ngModel)]="name"
+    />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <input type="text"
+           aria-label="Text"
+           matInput
+           [(ngModel)]="description"
+    />
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>LastQuantity</mat-label>
+    <input type="number"
+           aria-label="Number"
+           min="0"
+           step="1"
+           matInput
+           [(ngModel)]="lastQuantity"
+    />
+  </mat-form-field>
+  @for (product of products(); track product.id){
+    <div style="display: flex; flex-direction: row; gap: 10px;">
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input type="text"
+               aria-label="Text"
+               matInput
+               [ngModel]="product.name"
+               (ngModelChange)="OnProductNameChange($event, product.id)"
+        />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Price</mat-label>
+        <input type="number"
+               aria-label="Number"
+               min="0"
+               step="0.01"
+               matInput
+               [ngModel]="product.price"
+               (ngModelChange)="OnPriceChange($event, product.id)"
+        />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Measurement</mat-label>
+        <input type="text"
+               aria-label="Number"
+               matInput
+               #measurementInput
+               [ngModel]="product.measurement?.name"
+               (ngModelChange)="OnMeasurementChange($event, measurementInput, product.id)"
+               [matAutocomplete]="measurementInputAuto"/>
+        <mat-autocomplete #measurementInputAuto="matAutocomplete">
+          @for (option of filteredMeasurements() ; track option.name) {
+            <mat-option [value]="option">{{option.name}}</mat-option>
+          }
+        </mat-autocomplete>
+      </mat-form-field>
+      <div style="height: 56px; align-content: center;">
+        <button matIconButton (click)="OnRemoveProductClick(product.id)"><mat-icon>delete</mat-icon></button>
+      </div>
+    </div>
+  }
+  <button matFab (click)="OnAddProductClick()"><mat-icon>add</mat-icon></button>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onNoClick()">Cancel</button>
+  <button matButton (click)="OnRemoveClick()">Remove</button>
+  <button matButton (click)="onOkClick()" cdkFocusInitial>Ok</button>
+</mat-dialog-actions>

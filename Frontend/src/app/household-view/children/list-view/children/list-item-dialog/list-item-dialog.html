@@ -1,0 +1,92 @@
+<h2 matDialogTitle>Grocery</h2>
+<mat-dialog-content style="display: flex; flex-direction: column; gap: 10px;">
+  <mat-form-field>
+    <mat-label>Store</mat-label>
+    <input type="text"
+           aria-label="Number"
+           matInput
+           #storeInput
+           [ngModel]="store()?.name"
+           (ngModelChange)="OnStoreChange($event, storeInput)"
+           [matAutocomplete]="storeInputAuto"/>
+    <mat-autocomplete #storeInputAuto="matAutocomplete">
+      @for (option of filteredStores() ; track option.name) {
+        <mat-option [value]="option">{{option.name}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Grocery</mat-label>
+    <input type="text"
+           aria-label="Number"
+           matInput
+           #groceryInput
+           [ngModel]="grocery()?.name"
+           (ngModelChange)="OnGroceryChange($event, groceryInput)"
+           [matAutocomplete]="groceryAuto"/>
+    <mat-autocomplete #groceryAuto="matAutocomplete">
+      @for (option of filteredGroceries() ; track option.name) {
+        <mat-option [value]="option">{{option.name}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Grocery Description</mat-label>
+    <input type="text"
+           aria-label="Number"
+           matInput
+           [(ngModel)]="groceryDescription"/>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Brand</mat-label>
+    <input type="text"
+           aria-label="Number"
+           matInput
+           #productInput
+           [ngModel]="product()?.name"
+           (ngModelChange)="OnProductChange($event, productInput)"
+           [matAutocomplete]="productAuto"/>
+    <mat-autocomplete #productAuto="matAutocomplete">
+      @for (option of filteredProducts() ; track option.name) {
+        <mat-option [value]="option">{{option.name}}</mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+  <div style="display: flex; flex-direction: row; gap: 10px;">
+    <mat-form-field>
+      <mat-label>Quantity</mat-label>
+      <input type="number"
+             step="1"
+             min="0"
+             matInput
+             [(ngModel)]="quantity"
+      />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Measurement</mat-label>
+      <input type="text"
+             aria-label="Number"
+             matInput
+             #measurementInput
+             [ngModel]="measurement()?.name"
+             (ngModelChange)="OnMeasurementChange($event, measurementInput)"
+             [matAutocomplete]="measurementInputAuto"/>
+      <mat-autocomplete #measurementInputAuto="matAutocomplete">
+        @for (option of filteredMeasurements() ; track option.name) {
+          <mat-option [value]="option">{{option.name}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea matInput [(ngModel)]="description"></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <mat-checkbox [(ngModel)]="checked"></mat-checkbox>
+  <button matButton (click)="onNoClick()">Cancel</button>
+  <button matButton (click)="OnRemoveClick()">Remove</button>
+  <button matButton (click)="onOkClick()" cdkFocusInitial>Ok</button>
+</mat-dialog-actions>

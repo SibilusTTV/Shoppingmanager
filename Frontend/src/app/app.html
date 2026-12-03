@@ -1,0 +1,33 @@
+<mat-toolbar style="display: flex; flex-direction: row; gap: 40px; align-items: center;">
+  <h1>Shoppingmanager</h1>
+  @if (households().length > 0){
+    <mat-select [(value)]="selectedHouseholdId" style="display: flex; flex-grow: 0; width: 400px;">
+      @for (household of households(); track household) {
+        <mat-option [value]="household.id" (onSelectionChange)="OnDropdownChange($event)">{{household.name}}</mat-option>
+      }
+    </mat-select>
+  }
+  <div style="display: flex; justify-content: flex-end; align-items: center; flex-grow: 1; flex-shrink: 1; gap: 10px;">
+    @if (username() == ""){
+      @if (router.url != '/login'){
+        <a matButton="tonal" routerLink="/login">Login</a>
+      }
+    }
+    @else {
+      <button matButton="tonal" [matMenuTriggerFor]="user"><mat-icon>account_circle</mat-icon>{{username()}}</button>
+      <mat-menu #user="matMenu">
+        <button mat-menu-item>	<mat-icon>account_box</mat-icon>Manage Info</button>
+        <button mat-menu-item (click)="OnLogoutClick()"><mat-icon>subdirectory_arrow_right</mat-icon>Logout</button>
+      </mat-menu>
+      @if (isAdmin()){
+        <button matIconButton [matMenuTriggerFor]="admin"><mat-icon>settings</mat-icon></button>
+        <mat-menu #admin="matMenu">
+          <button mat-menu-item><mat-icon>account_box</mat-icon>Manage Users</button>
+          <button mat-menu-item><mat-icon>home</mat-icon>Manage Households</button>
+        </mat-menu>
+      }
+    }
+  </div>
+</mat-toolbar>
+
+<router-outlet />

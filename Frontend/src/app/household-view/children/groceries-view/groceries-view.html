@@ -1,0 +1,11 @@
+
+<div class="table-container-div">
+  <ag-grid-angular
+    class="full-width-grid"
+    [rowData]="groceries()"
+    [columnDefs]="columns"
+    [autoSizeStrategy]="autoSizeStrategy"
+    [loading]="loading()"
+    (rowDoubleClicked)="OnDoubleClick($event)"
+  />
+</div>

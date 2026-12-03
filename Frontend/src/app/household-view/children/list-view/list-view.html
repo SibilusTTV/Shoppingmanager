@@ -1,0 +1,15 @@
+<h4>{{groceryList().description}}</h4>
+
+<button matMiniFab (click)="OnAddClick()"><mat-icon>add</mat-icon></button>
+
+<h4>Price: {{groceryList().listPrice}}</h4>
+
+<div class="table-container-div">
+  <ag-grid-angular
+    class="full-width-grid"
+    [rowData]="groceryList().listItems ?? []"
+    [columnDefs]="columns"
+    [autoSizeStrategy]="autoSizeStrategy"
+    (rowDoubleClicked)="OnDoubleClick($event)"
+  />
+</div>

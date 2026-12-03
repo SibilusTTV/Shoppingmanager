@@ -1,0 +1,58 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  min-height: 600px;
+  min-width: 800px;
+}
+app-root {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+app-home,
+app-login,
+app-list-view,
+app-groceries-view {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  margin: 20px;
+  gap: 10px;
+}
+.table-container-div{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: stretch;
+  flex: 1;
+}
+server-config-editor{
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  gap: 10px;
+}
+.full-width-grid {
+  width: 100%;
+  flex: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  ag-grid-angular {
+    --ag-background-color: black;
+    --ag-foreground-color: white;
+    --ag-browser-color-scheme: dark;
+  }
+}
+
+app-household-view {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  gap: 10px;
+}

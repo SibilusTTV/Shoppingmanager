@@ -1,0 +1,23 @@
+
+<div class="household-main-div">
+  <div style="width: 200px; display: flex; flex-direction: column; gap: 10px;">
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Shopping Lists</mat-panel-title>
+      </mat-expansion-panel-header>
+      @for (list of household().groceryLists; track list.id){
+        <a matButton style="width: 100%;" [style.background-color]="list.color ? list.color : '#B05858'" [routerLink]="'list/' + list.id">{{list.name}}</a>
+      }
+    </mat-expansion-panel>
+
+    <a matButton style="width: 100%;" routerLink="groceries">Groceries</a>
+
+    <a matButton style="width: 100%;" routerLink="members">Members</a>
+
+  </div>
+
+  <mat-divider vertical></mat-divider>
+
+  <router-outlet></router-outlet>
+</div>
+

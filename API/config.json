@@ -1,0 +1,11 @@
+{
+  "SiteName": "My App",
+  "FrontendBaseUrl": "http://localhost:4200",
+  "AllowRegistration": true,
+  "AllowLogin": true,
+  "Port": 5150,
+  "AdminEmail": "test@example.com",
+  "Authority": "",
+  "ClientId": "",
+  "ClientSecret": ""
+}

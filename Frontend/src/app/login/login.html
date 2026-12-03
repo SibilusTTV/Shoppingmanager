@@ -1,0 +1,37 @@
+<div style="display: flex; width: 600px; height: 800px; align-self: center; align-items: center; flex-direction: column; gap: 10px;">
+  @if (hasLogin()){
+    <mat-form-field floatLabel="always" style="width: 400px; align-self: center;">
+      <mat-label>Enter your E-Mail or Username</mat-label>
+      <input name="email" matInput [(ngModel)]="username" />
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 400px; align-self: center;">
+      <mat-label>Enter your password</mat-label>
+      <input name="password" matInput [type]="hide() ? 'password' : 'text'" [(ngModel)]="password"/>
+      <button
+        matIconButton
+        matSuffix
+        (click)="onPasswordVisibilityClick($event)"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hide()"
+      >
+        <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+      </button>
+    </mat-form-field>
+    <a routerLink="/forgot">Password Recovery</a>
+    <mat-divider style="width: 400px;"></mat-divider>
+    <button matButton="tonal" (click)="onLoginClick()">Login</button>
+  }
+  @else {
+    <span>Login is disabled</span>
+  }
+
+  @if (hasRegistration()){
+    <a matButton="tonal" routerLink="/register">Register</a>
+  }
+
+  <mat-divider style="width: 400px;"></mat-divider>
+
+  @if (hasOidc()){
+    <button matButton="tonal" (click)="onOIDCClick()">Login with OIDC</button>
+  }
+</div>
